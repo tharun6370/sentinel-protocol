@@ -1,43 +1,32 @@
 # Sentinel Protocol
 
-![Next.js](https://img.shields.io/badge/Frontend-Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Solidity](https://img.shields.io/badge/Smart%20Contracts-Solidity-363636?style=flat-square&logo=solidity&logoColor=white)
-![JavaScript](https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+An AI-assisted DeFi defense dashboard prototype for surfacing suspicious wallet, contract, and transaction signals.
 
-An **AI-powered DeFi defense dashboard** built with **Next.js**, **Solidity**, and **NLP** focused on real-time threat detection and proactive scam mitigation across decentralized networks.
+## Live demo
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/tharun6370/sentinel-protocol)
 
-## Overview
+Connect GitHub and use `demo` as the publish directory (no build command). Netlify provides the live URL after deployment.
 
-* Monitors and surfaces potential Web3/DeFi threats through a unified dashboard interface.
-* Applies NLP-based analysis to flag suspicious patterns and support proactive scam mitigation.
-* Combines a modern Next.js frontend with Solidity smart-contract components.
+## Demo features
+- Address inspector with deterministic illustrative risk scoring.
+- Sample threat signal feed and risk methodology panel.
+- Optional Gemini-powered plain-language explanation.
+- Responsive dark dashboard layout.
 
-## Tech Stack
-
-* **Frontend:** Next.js · JavaScript
-* **Blockchain:** Solidity
-* **AI / Detection:** Natural Language Processing (NLP)
-
-## Getting Started
-
+## Run locally
 ```bash
-# 1. Clone the repository
-git clone https://github.com/tharun6370/sentinel-protocol.git
-cd sentinel-protocol
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the development server
-npm run dev
+cd demo
+python -m http.server 8000
+# open http://localhost:8000
 ```
 
-*(If your local setup uses environment variables or a testnet RPC URL, add them to `.env.local` and keep it ignored by Git.)*
+## BYOK / privacy
+Each visitor supplies their own Gemini API key for optional explanation. The browser calls Google's API directly; the demo does not store the key. Never use production keys on shared devices. Do not submit sensitive wallet or customer data.
 
-## Recommended Repo Topics
+## Important limitations
+Risk scores and sample signals are simulated. The prototype does not connect to a blockchain, inspect live contracts, or verify transactions. It is not a security audit. Production use requires reliable chain data, threat intelligence, calibrated detection logic, and independent smart-contract review.
 
-`defi` · `web3-security` · `nextjs` · `solidity` · `nlp` · `threat-detection` · `scam-mitigation` · `javascript`
-
-## Author
-
-**Tharun M** — [GitHub](https://github.com/tharun6370) · [LinkedIn](https://linkedin.com/in/tharun6370) · [Email](mailto:tharun6370@gmail.com)
+## Repository structure
+- `ai-agent/`: agent-related source
+- `contracts/`: Solidity-related source
+- `demo/`: standalone static prototype
